@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="pageTitle">Cancion del Sumidero — Journey Through Sacred Canyons</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-white text-[#0f172a] antialiased selection:bg-black selection:text-white overflow-x-hidden">
+
+    <!-- Custom Magnetic Cursor Follower -->
+    <div id="custom-cursor" class="custom-cursor hidden md:flex" aria-hidden="true">
+        <span id="cursor-label" class="cursor-label"></span>
+    </div>
+
+    <!-- Fixed Navigation Bar -->
+    <nav id="main-nav" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500">
+        <div class="max-w-[1280px] mx-auto px-8 py-6 grid grid-cols-2 md:grid-cols-3 items-center gap-4">
+            <!-- Left: Brand Logo -->
+            <div class="flex items-center">
+                <a href="#" id="nav-logo-link" data-cursor="Home" class="font-display text-[30px] text-white tracking-tight leading-none">
+                    Cancion del Sumidero<sup class="text-[12px] top-[-1em] ml-0.5"></sup>
+                </a>
+            </div>
+
+            <!-- Center: Links -->
+            <div class="hidden md:flex justify-center items-center gap-8 lg:gap-10">
+                <a href="#collections" id="nav-link-1" data-i18n="navCollections" data-cursor="Journal" class="text-[14px] font-medium text-white hover:opacity-60 transition-opacity uppercase tracking-widest">Collections</a>
+                <a href="#monthly-dispatches" id="nav-link-2" data-i18n="navCat1" data-category="Category 1" data-cursor="Filter" class="nav-category-filter text-[14px] font-medium text-white hover:opacity-60 transition-opacity uppercase tracking-widest">Category 1</a>
+                <a href="#monthly-dispatches" id="nav-link-3" data-i18n="navCat2" data-category="Category 2" data-cursor="Filter" class="nav-category-filter text-[14px] font-medium text-white hover:opacity-60 transition-opacity uppercase tracking-widest">Category 2</a>
+                <a href="#about-us" id="nav-link-4" data-i18n="navAbout" data-cursor="Story" class="text-[14px] font-medium text-white hover:opacity-60 transition-opacity uppercase tracking-widest">About us</a>
+            </div>
+
+            <!-- Right: Language Toggle + CTA -->
+            <div class="flex justify-end items-center gap-3">
+                <button type="button" id="lang-toggle-btn" data-cursor="ES" aria-label="Switch language between English and Spanish" class="border border-white/50 text-white hover:bg-white hover:text-black transition-colors rounded-full px-3.5 py-1.5 text-[12px] font-medium uppercase tracking-widest cursor-pointer">
+                    ES
+                </button>
+                <a href="#monthly-dispatches" id="nav-cta-btn" data-i18n="navCta" data-cursor="Read" class="btn-pill bg-white !text-black px-5 py-[10px] text-[14px] font-medium">
+                    Find My Dream
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Full-Bleed Editorial Cinematic Hero Section -->
+    <section id="hero-section" class="relative min-h-screen flex flex-col justify-center overflow-hidden bg-[hsl(201,100%,13%)]">
+        <div class="hero-bg-container">
+            <img id="hero-parallax-img" src="images/sumidero.jpg" alt="Sumidero Canyon emerald walls and waterfall" class="w-full h-full object-cover object-center will-change-transform">
+            <div class="video-overlay"></div>
+        </div>
+
+        <main class="flex-1 flex flex-col items-center justify-center px-6 relative z-10">
+            <div class="max-w-[1280px] w-full text-center">
+                <h1 class="font-display h1-editorial text-white animate-fade-rise mb-8">
+                    <span data-i18n="heroTitleLine1">Journey Through</span> <br/>
+                    <em class="em-text" data-i18n="heroTitleEm">Sacred</em> <span data-i18n="heroTitleLine2">Canyons</span>
+                </h1>
+
+                <div class="max-w-[670px] mx-auto animate-fade-rise delay-200 mb-12">
+                    <p data-i18n="heroSubtitle" class="text-[18px] leading-[1.625] text-white/80 font-normal">
+                        Experience the profound silence of jungle depths where ancient river systems carve through monolithic walls of living emerald. A retreat into the primitive soul of the wild.
+                    </p>
+                </div>
+
+                <div class="animate-fade-rise delay-400">
+                    <a href="#showcase-expand" id="hero-cta-btn" data-i18n="heroCta" data-cursor="Enter" class="btn-pill bg-white !text-black px-14 py-5 text-[16px] font-medium">
+                        Explore Wilderness
+                    </a>
+                </div>
+            </div>
+        </main>
+
+        <div class="relative z-10 max-w-[1280px] w-full mx-auto px-8 pb-7 grid grid-cols-3 items-end text-white/80">
+            <div></div>
+            <div class="flex flex-col items-center gap-1.5 animate-fade-rise delay-400">
+                <span data-i18n="scrollLabel" class="text-[11px] font-medium uppercase tracking-[0.25em] text-white/75">Scroll</span>
+                <svg class="w-3.5 h-3.5 text-white/75 animate-bounce" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                </svg>
+            </div>
+            <div class="text-right hidden sm:block animate-fade-rise delay-400">
+                <span data-i18n="locationLabel" class="block text-[10px] font-medium uppercase tracking-[0.2em] text-white/60">Location</span>
+                <span data-i18n="locationValue" class="text-[13px] font-medium text-white">Verdant Basin, 16° N</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rolls-Royce Style Scroll-Expanding Showcase Section -->
+    <section id="showcase-expand" class="bg-[#e8eaed] pt-28 pb-12">
+        <div class="max-w-[740px] mx-auto px-6 text-center mb-16 reveal-on-scroll">
+            <p data-i18n="showcaseEyebrow" class="text-[13px] font-medium uppercase tracking-[0.22em] text-[hsl(215,25%,32%)] mb-5">
+                Editorial Chronicle · Grijalva Basin
+            </p>
+            <p data-i18n="showcaseLead" class="text-[18px] leading-[1.75] text-[#0f172a]/85 font-normal">
+                Carved across thirty-five million years of geological solitude, towering limestone cliffs rise a thousand meters above still emerald waters—revealing hidden cascades, mist-draped sanctuaries, and living botanical tapestries.
+            </p>
+        </div>
+
+        <div id="expand-track" class="relative h-[190vh]">
+            <div class="sticky top-0 h-screen w-full flex items-center justify-center overflow-hidden">
+                <div id="expand-frame" class="expand-frame relative overflow-hidden bg-[hsl(201,100%,13%)] shadow-2xl will-change-transform">
+                    <img id="expand-img" src="images/sumidero.jpg" alt="Sumidero Canyon panoramic gorge" class="w-full h-full object-cover will-change-transform">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/15"></div>
+                    <div id="expand-caption" class="absolute bottom-10 left-8 right-8 md:left-14 md:right-14 flex flex-col md:flex-row md:items-end justify-between text-white opacity-0 transition-opacity duration-500">
+                        <div>
+                            <span data-i18n="expandTag" class="text-[12px] uppercase tracking-[0.22em] text-white/75 block mb-2">Monolithic Sanctuary</span>
+                            <h2 data-i18n="expandTitle" class="font-display text-[42px] md:text-[56px] leading-[0.98] tracking-[-1.4px]">
+                                The Emerald Gorge Unfolds
+                            </h2>
+                        </div>
+                        <p data-i18n="expandDesc" class="text-[15px] text-white/80 max-w-[360px] mt-3 md:mt-0">
+                            Scroll deeper to traverse nine curated chapters and monthly field dispatches.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9-Item Horizontal Scroll Gallery (Collections) -->
+    <section id="collections" class="bg-white">
+        <div id="horizontal-track" class="relative h-[420vh]">
+            <div class="sticky top-0 h-screen w-full flex flex-col justify-center overflow-hidden">
+                <div class="max-w-[1280px] w-full mx-auto px-8 mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
+                    <div class="reveal-on-scroll">
+                        <span data-i18n="galleryEyebrow" class="text-[13px] font-medium uppercase tracking-[0.22em] text-[hsl(215,25%,32%)] block mb-2">
+                            Collections · 01 — 09
+                        </span>
+                        <h2 class="font-display text-[44px] md:text-[58px] leading-[0.96] tracking-[-1.6px] text-[#0f172a]">
+                            <span data-i18n="galleryTitlePrefix">Nine Chapters of</span> <em class="not-italic text-[hsl(215,25%,32%)]" data-i18n="galleryTitleEm">Living</em> <span data-i18n="galleryTitleSuffix">Stone</span>
+                        </h2>
+                    </div>
+                    <div class="flex items-center gap-4 text-[13px] font-medium uppercase tracking-widest text-[hsl(215,25%,32%)]">
+                        <span id="gallery-counter">01 / 09</span>
+                        <div class="w-28 h-[2px] bg-slate-200 overflow-hidden">
+                            <div id="gallery-progress" class="h-full bg-[#0f172a] w-[11%] transition-all duration-150"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="horizontal-strip" class="flex gap-8 px-8 md:px-[max(2rem,calc((100vw-1280px)/2+2rem))] will-change-transform">
+                    <article class="gallery-card group shrink-0 w-[300px] sm:w-[360px] md:w-[410px]" data-cursor="01">
+                        <div class="aspect-[4/5] overflow-hidden bg-[hsl(201,100%,13%)] mb-4">
+                            <img src="images/nature-1.jpg" alt="El Mirador de la Ceiba" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105">
+                        </div>
+                        <div class="flex items-baseline justify-between">
+                            <h3 data-i18n="gal1Title" class="font-display text-[28px] text-[#0f172a] leading-tight">El Mirador de la Ceiba</h3>
+                            <span class="text-[12px] font-medium uppercase tracking-widest text-[hsl(215,25%,32%)]">01</span>
+                        </div>
+                        <p data-i18n="gal1Desc" class="text-[14px] text-[hsl(215,25%,32%)] mt-1">High rim lookout suspended above morning river clouds.</p>
+                    </article>
+
+                    <article class="gallery-card group shrink-0 w-[300px] sm:w-[360px] md:w-[410px]" data-cursor="02">
+                        <div class="aspect-[4/5] overflow-hidden bg-[hsl(201,100%,13%)] mb-4">
+                            <img src="images/nature-2.jpg" alt="Cascada Árbol de Navidad" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105">
+                        </div>
+                        <div class="flex items-baseline justify-between">
+                            <h3 data-i18n="gal2Title" class="font-display text-[28px] text-[#0f172a] leading-tight">Cascada Árbol de Navidad</h3>
+                            <span class="text-[12px] font-medium uppercase tracking-widest text-[hsl(215,25%,32%)]">02</span>
+                        </div>
+                        <p data-i18n="gal2Desc" class="text-[14px] text-[hsl(215,25%,32%)] mt-1">Moss-draped travertine tiers nourished by cliffside springs.</p>
+                    </article>
+
+                    <article class="gallery-card group shrink-0 w-[300px] sm:w-[360px] md:w-[410px]" data-cursor="03">
+                        <div class="aspect-[4/5] overflow-hidden bg-[hsl(201,100%,13%)] mb-4">
+                            <img src="images/nature-3.jpg" alt="Cueva de Colores" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105">
+                        </div>
+                        <div class="flex items-baseline justify-between">
+                            <h3 data-i18n="gal3Title" class="font-display text-[28px] text-[#0f172a] leading-tight">Cueva de Colores</h3>
+                            <span class="text-[12px] font-medium uppercase tracking-widest text-[hsl(215,25%,32%)]">03</span>
+                        </div>
+                        <p data-i18n="gal3Desc" class="text-[14px] text-[hsl(215,25%,32%)] mt-1">Mineral-stained limestone vault glowing at noon light.</p>
+                    </article>
+
+                    <article class="gallery-card group shrink-0 w-[300px] sm:w-[360px] md:w-[410px]" data-cursor="04">
+                        <div class="aspect-[4/5] overflow-hidden bg-[hsl(201,100%,13%)] mb-4">
+                            <img src="images/nature-4.jpg" alt="Grijalva Deep Channel" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105">
+                        </div>
+                        <div class="flex items-baseline justify-between">
+                            <h3 data-i18n="gal4Title" class="font-display text-[28px] text-[#0f172a] leading-tight">Grijalva Deep Channel</h3>
+                            <span class="text-[12px] font-medium uppercase tracking-widest text-[hsl(215,25%,32%)]">04</span>
+                        </div>
+                        <p data-i18n="gal4Desc" class="text-[14px] text-[hsl(215,25%,32%)] mt-1">Still emerald currents flanked by thousand-meter walls.</p>
+                    </article>
+
+                    <article class="gallery-card group shrink-0 w-[300px] sm:w-[360px] md:w-[410px]" data-cursor="05">
+                        <div class="aspect-[4/5] overflow-hidden bg-[hsl(201,100%,13%)] mb-4">
+                            <img src="images/nature-5.jpg" alt="La Coyota Overlook" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105">
+                        </div>
+                        <div class="flex items-baseline justify-between">
+                            <h3 data-i18n="gal5Title" class="font-display text-[28px] text-[#0f172a] leading-tight">La Coyota Overlook</h3>
+                            <span class="text-[12px] font-medium uppercase tracking-widest text-[hsl(215,25%,32%)]">05</span>
+                        </div>
+                        <p data-i18n="gal5Desc" class="text-[14px] text-[hsl(215,25%,32%)] mt-1">Panoramic bend where tropical canopy meets sky.</p>
+                    </article>
+
+                    <article class="gallery-card group shrink-0 w-[300px] sm:w-[360px] md:w-[410px]" data-cursor="06">
+                        <div class="aspect-[4/5] overflow-hidden bg-[hsl(201,100%,13%)] mb-4">
+                            <img src="images/nature-6.jpg" alt="El Roblar Canopy" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105">
+                        </div>
+                        <div class="flex items-baseline justify-between">
+                            <h3 data-i18n="gal6Title" class="font-display text-[28px] text-[#0f172a] leading-tight">El Roblar Canopy</h3>
+                            <span class="text-[12px] font-medium uppercase tracking-widest text-[hsl(215,25%,32%)]">06</span>
+                        </div>
+                        <p data-i18n="gal6Desc" class="text-[14px] text-[hsl(215,25%,32%)] mt-1">Ancient bromeliads and ferns clinging to vertical rock.</p>
+                    </article>
+
+                    <article class="gallery-card group shrink-0 w-[300px] sm:w-[360px] md:w-[410px]" data-cursor="07">
+                        <div class="aspect-[4/5] overflow-hidden bg-[hsl(201,100%,13%)] mb-4">
+                            <img src="images/nature-7.jpg" alt="Los Chiapa Escarpment" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105">
+                        </div>
+                        <div class="flex items-baseline justify-between">
+                            <h3 data-i18n="gal7Title" class="font-display text-[28px] text-[#0f172a] leading-tight">Los Chiapa Escarpment</h3>
+                            <span class="text-[12px] font-medium uppercase tracking-widest text-[hsl(215,25%,32%)]">07</span>
+                        </div>
+                        <p data-i18n="gal7Desc" class="text-[14px] text-[hsl(215,25%,32%)] mt-1">Historic cliffside silhouette bathed in late afternoon mist.</p>
+                    </article>
+
+                    <article class="gallery-card group shrink-0 w-[300px] sm:w-[360px] md:w-[410px]" data-cursor="08">
+                        <div class="aspect-[4/5] overflow-hidden bg-[hsl(201,100%,13%)] mb-4">
+                            <img src="images/nature-8.jpg" alt="Santuario del Silencio" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105">
+                        </div>
+                        <div class="flex items-baseline justify-between">
+                            <h3 data-i18n="gal8Title" class="font-display text-[28px] text-[#0f172a] leading-tight">Santuario del Silencio</h3>
+                            <span class="text-[12px] font-medium uppercase tracking-widest text-[hsl(215,25%,32%)]">08</span>
+                        </div>
+                        <p data-i18n="gal8Desc" class="text-[14px] text-[hsl(215,25%,32%)] mt-1">Acoustic stillness echoed across Cretaceous limestone strata.</p>
+                    </article>
+
+                    <article class="gallery-card group shrink-0 w-[300px] sm:w-[360px] md:w-[410px]" data-cursor="09">
+                        <div class="aspect-[4/5] overflow-hidden bg-[hsl(201,100%,13%)] mb-4">
+                            <img src="images/nature-9.jpg" alt="Desembocadura Chicoasén" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105">
+                        </div>
+                        <div class="flex items-baseline justify-between">
+                            <h3 data-i18n="gal9Title" class="font-display text-[28px] text-[#0f172a] leading-tight">Desembocadura Chicoasén</h3>
+                            <span class="text-[12px] font-medium uppercase tracking-widest text-[hsl(215,25%,32%)]">09</span>
+                        </div>
+                        <p data-i18n="gal9Desc" class="text-[14px] text-[hsl(215,25%,32%)] mt-1">Where the deep gorge widens into tranquil reservoir waters.</p>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dedicated Space for All 9 Nature Images (01 — 09) -->
+    <section id="nine-image-spaces" class="py-28 px-8 bg-white border-t border-slate-200/80">
+        <div class="max-w-[1280px] mx-auto">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14 reveal-on-scroll">
+                <div>
+                    <span data-i18n="spacesEyebrow" class="text-[13px] font-medium uppercase tracking-[0.22em] text-[hsl(215,25%,32%)] block mb-3">
+                        Dedicated Spaces · 01 — 09
+                    </span>
+                    <h2 class="font-display text-[48px] md:text-[60px] leading-[0.96] tracking-[-1.6px] text-[#0f172a]">
+                        <span data-i18n="spacesTitlePrefix">Nine Dedicated</span> <em class="not-italic text-[hsl(215,25%,32%)]" data-i18n="spacesTitleEm">Image</em> <span data-i18n="spacesTitleSuffix">Spaces</span>
+                    </h2>
+                </div>
+                <p data-i18n="spacesDesc" class="max-w-[440px] text-[16px] leading-[1.625] text-[hsl(215,25%,32%)]">
+                    Individual slots mapped directly to images/nature-1.jpg through images/nature-9.jpg so each photo has its own permanent space on the page.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <figure class="space-slot group" data-cursor="01">
+                    <div class="aspect-[4/3] overflow-hidden bg-[hsl(201,100%,13%)] mb-3">
+                        <img src="images/nature-1.jpg" alt="Space 01 — nature-1.jpg" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105">
+                    </div>
+                    <figcaption class="flex items-center justify-between text-[13px]">
+                        <span data-i18n="space1Label" class="font-medium text-[#0f172a]">Space 01 · Canyon Rim</span>
+                        
+                    </figcaption>
+                </figure>
+
+                <figure class="space-slot group" data-cursor="02">
+                    <div class="aspect-[4/3] overflow-hidden bg-[hsl(201,100%,13%)] mb-3">
+                        <img src="images/nature-2.jpg" alt="Space 02 — nature-2.jpg" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105">
+                    </div>
+                    <figcaption class="flex items-center justify-between text-[13px]">
+                        <span data-i18n="space2Label" class="font-medium text-[#0f172a]">Space 02 · Travertine Falls</span>
+                        
+                    </figcaption>
+                </figure>
+
+                <figure class="space-slot group" data-cursor="03">
+                    <div class="aspect-[4/3] overflow-hidden bg-[hsl(201,100%,13%)] mb-3">
+                        <img src="images/nature-3.jpg" alt="Space 03 — nature-3.jpg" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105">
+                    </div>
+                    <figcaption class="flex items-center justify-between text-[13px]">
+                        <span data-i18n="space3Label" class="font-medium text-[#0f172a]">Space 03 · Limestone Vault</span>
+                        
+                    </figcaption>
+                </figure>
+
+                <figure class="space-slot group" data-cursor="04">
+                    <div class="aspect-[4/3] overflow-hidden bg-[hsl(201,100%,13%)] mb-3">
+                        <img src="images/nature-4.jpg" alt="Space 04 — nature-4.jpg" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105">
+                    </div>
+                    <figcaption class="flex items-center justify-between text-[13px]">
+                        <span data-i18n="space4Label" class="font-medium text-[#0f172a]">Space 04 · Emerald Reach</span>
+                        
+                    </figcaption>
+                </figure>
+
+                <figure class="space-slot group" data-cursor="05">
+                    <div class="aspect-[4/3] overflow-hidden bg-[hsl(201,100%,13%)] mb-3">
+                        <img src="images/nature-5.jpg" alt="Space 05 — nature-5.jpg" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105">
+                    </div>
+                    <figcaption class="flex items-center justify-between text-[13px]">
+                        <span data-i18n="space5Label" class="font-medium text-[#0f172a]">Space 05 · Cliffside Canopy</span>
+                        
+                    </figcaption>
+                </figure>
+
+                <figure class="space-slot group" data-cursor="06">
+                    <div class="aspect-[4/3] overflow-hidden bg-[hsl(201,100%,13%)] mb-3">
+                        <img src="images/nature-6.jpg" alt="Space 06 — nature-6.jpg" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105">
+                    </div>
+                    <figcaption class="flex items-center justify-between text-[13px]">
+                        <span data-i18n="space6Label" class="font-medium text-[#0f172a]">Space 06 · Vertical Flora</span>
+                        
+                    </figcaption>
+                </figure>
+
+                <figure class="space-slot group" data-cursor="07">
+                    <div class="aspect-[4/3] overflow-hidden bg-[hsl(201,100%,13%)] mb-3">
+                        <img src="images/nature-7.jpg" alt="Space 07 — nature-7.jpg" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105">
+                    </div>
+                    <figcaption class="flex items-center justify-between text-[13px]">
+                        <span data-i18n="space7Label" class="font-medium text-[#0f172a]">Space 07 · Afternoon Mist</span>
+                        
+                    </figcaption>
+                </figure>
+
+                <figure class="space-slot group" data-cursor="08">
+                    <div class="aspect-[4/3] overflow-hidden bg-[hsl(201,100%,13%)] mb-3">
+                        <img src="images/nature-8.jpg" alt="Space 08 — nature-8.jpg" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105">
+                    </div>
+                    <figcaption class="flex items-center justify-between text-[13px]">
+                        <span data-i18n="space8Label" class="font-medium text-[#0f172a]">Space 08 · Quiet Gorge</span>
+                       
+                    </figcaption>
+                </figure>
+
+                <figure class="space-slot group" data-cursor="09">
+                    <div class="aspect-[4/3] overflow-hidden bg-[hsl(201,100%,13%)] mb-3">
+                        <img src="images/nature-9.jpg" alt="Space 09 — nature-9.jpg" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105">
+                    </div>
+                    <figcaption class="flex items-center justify-between text-[13px]">
+                        <span data-i18n="space9Label" class="font-medium text-[#0f172a]">Space 09 · Basin Confluence</span>
+                        
+                    </figcaption>
+                </figure>
+            </div>
+        </div>
+    </section>
+
+    <!-- Monthly Articles Archive Section (Dynamic JS Rendering + Month & Category Filtering) -->
+    <section id="monthly-dispatches" class="py-28 px-8 bg-[#f8fafc] border-t border-slate-200/80">
+        <div class="max-w-[1280px] mx-auto">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12 reveal-on-scroll">
+                <div>
+                    <span data-i18n="articlesEyebrow" class="text-[13px] font-medium uppercase tracking-[0.22em] text-[hsl(215,25%,32%)] block mb-3">
+                        Monthly Editions · Editorial Archive
+                    </span>
+                    <h2 class="font-display text-[48px] md:text-[60px] leading-[0.96] tracking-[-1.6px] text-[#0f172a]">
+                        <span data-i18n="articlesTitlePrefix">Monthly Canyon</span> <em class="not-italic text-[hsl(215,25%,32%)]" data-i18n="articlesTitleEm">Articles</em>
+                    </h2>
+                </div>
+                <p data-i18n="articlesDesc" class="max-w-[440px] text-[16px] leading-[1.625] text-[hsl(215,25%,32%)]">
+                    Published month by month in js/articles.js. Filter by month or category and open any issue to read in full.
+                </p>
+            </div>
+
+            <!-- Filter Bar: Category + Month -->
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-8 mb-12 border-b border-slate-200 reveal-on-scroll">
+                <div class="flex flex-wrap items-center gap-2.5" id="category-filter-group">
+                    <button type="button" data-filter-category="All" data-i18n="filterAll" class="filter-cat-btn is-active px-5 py-2.5 rounded-full text-[13px] font-medium uppercase tracking-widest transition-all">
+                        All Issues
+                    </button>
+                    <button type="button" data-filter-category="Category 1" data-i18n="navCat1" class="filter-cat-btn px-5 py-2.5 rounded-full text-[13px] font-medium uppercase tracking-widest transition-all">
+                        Category 1
+                    </button>
+                    <button type="button" data-filter-category="Category 2" data-i18n="navCat2" class="filter-cat-btn px-5 py-2.5 rounded-full text-[13px] font-medium uppercase tracking-widest transition-all">
+                        Category 2
+                    </button>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <label for="month-filter-select" data-i18n="monthLabel" class="text-[12px] font-medium uppercase tracking-widest text-[hsl(215,25%,32%)]">
+                        Month
+                    </label>
+                    <select id="month-filter-select" class="bg-white border border-slate-300 px-4 py-2.5 text-[14px] text-[#0f172a] focus:outline-none focus:border-black">
+                        <option value="All" data-i18n="allMonthsOption">All Months</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Articles Grid Populated by js/app.js -->
+            <div id="monthly-articles-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10"></div>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about-us" class="py-28 px-8 bg-[hsl(201,100%,13%)] text-white relative overflow-hidden">
+        <div class="max-w-[1280px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-14 items-center relative z-10">
+            <div class="lg:col-span-7 reveal-on-scroll">
+                <span data-i18n="aboutEyebrow" class="text-[13px] font-medium uppercase tracking-[0.22em] text-white/70 block mb-4">
+                    About us · Editorial Journal
+                </span>
+                <h2 data-i18n="aboutTitle" class="font-display text-[50px] md:text-[64px] leading-[0.96] tracking-[-1.8px] text-white mb-6">
+                    Documenting the Poetic Rhythm of Sumidero
+                </h2>
+                <p data-i18n="aboutBody" class="text-[18px] leading-[1.625] text-white/80 max-w-[600px] mb-10">
+                    Cancion del Sumidero is an independent monthly editorial journal dedicated to the geology, biodiversity, and quiet majesty of the river canyon.
+                </p>
+                <a href="#hero-section" data-i18n="aboutCta" data-cursor="Top" class="btn-pill bg-white !text-black px-12 py-4 text-[15px] font-medium">
+                    Return to Summit
+                </a>
+            </div>
+            <div class="lg:col-span-5 overflow-hidden aspect-[4/5] reveal-on-scroll group">
+                <img src="images/sumidero.jpg" alt="Cancion del Sumidero Archive" class="w-full h-full object-cover transition-transform duration-1000 ease-out group-hover:scale-105">
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#0f172a] text-white py-14 px-8 border-t border-white/10">
+        <div class="max-w-[1280px] mx-auto flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
+            <div>
+                <a href="#" class="font-display text-[30px] text-white tracking-tight leading-none">
+                    Cancion del Sumidero<sup class="text-[12px] top-[-1em] ml-0.5"></sup>
+                </a>
+                <p data-i18n="footerTagline" class="text-white/60 text-[14px] mt-2">Monthly Editorial Wilderness &amp; Sacred Canyon Chronicles.</p>
+            </div>
+            <div class="flex flex-wrap gap-8 text-[13px] font-medium uppercase tracking-widest text-white/75">
+                <a href="#collections" data-i18n="navCollections" class="hover:text-white transition-colors">Collections</a>
+                <a href="#nine-image-spaces" data-i18n="footerSpaces" class="hover:text-white transition-colors">9 Image Spaces</a>
+                <a href="#monthly-dispatches" data-i18n="footerArticles" class="hover:text-white transition-colors">Monthly Articles</a>
+                <a href="#about-us" data-i18n="navAbout" class="hover:text-white transition-colors">About us</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Article Reader Drawer / Modal -->
+    <div id="article-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-6" role="dialog" aria-modal="true" aria-labelledby="reader-title">
+        <div class="bg-white text-[#0f172a] max-w-[680px] w-full max-h-[88vh] overflow-y-auto p-8 md:p-12 relative shadow-2xl">
+            <button type="button" id="close-article-btn" data-i18n="closeArticle" class="text-[12px] font-medium uppercase tracking-widest text-[hsl(215,25%,32%)] hover:text-black mb-6 inline-block">
+                ← Close Article
+            </button>
+            <div class="flex items-center gap-3 text-[12px] font-medium uppercase tracking-widest text-[hsl(215,25%,32%)] mb-3">
+                <span id="reader-month"></span>
+                <span>·</span>
+                <span id="reader-category"></span>
+            </div>
+            <h3 id="reader-title" class="font-display text-[42px] md:text-[50px] leading-[0.98] tracking-[-1.3px] text-[#0f172a] mb-6"></h3>
+            <div class="aspect-[16/9] overflow-hidden bg-[hsl(201,100%,13%)] mb-8">
+                <img id="reader-image" src="" alt="" class="w-full h-full object-cover">
+            </div>
+            <div id="reader-body" class="space-y-4 text-[17px] leading-[1.75] text-[#0f172a]/85"></div>
+        </div>
+    </div>
+
+    <script src="js/i18n.js"></script>
+    <script src="js/articles.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

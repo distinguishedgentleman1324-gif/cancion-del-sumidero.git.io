@@ -1,0 +1,189 @@
+/* Editorial Cinematic Hero Design System */
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.font-display {
+    font-family: 'Instrument Serif', serif;
+}
+
+.h1-editorial {
+    font-size: 80px;
+    line-height: 0.95;
+    letter-spacing: -2.46px;
+    font-weight: 400;
+}
+
+@media (max-width: 640px) {
+    .h1-editorial {
+        font-size: 48px;
+        letter-spacing: -1.2px;
+    }
+}
+
+.em-text {
+    font-style: normal;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* Pill Action Button */
+.btn-pill {
+    background-color: #000000;
+    color: #ffffff;
+    border-radius: 9999px;
+    transition: transform 200ms ease-in-out, background-color 200ms ease-in-out;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.btn-pill:hover {
+    transform: scale(1.03);
+}
+
+.btn-pill.bg-white {
+    background-color: #ffffff;
+    color: #000000;
+}
+
+/* Category Filter Pills */
+.filter-cat-btn {
+    background-color: #ffffff;
+    color: #0f172a;
+    border: 1px solid #cbd5e1;
+    cursor: pointer;
+}
+
+.filter-cat-btn:hover {
+    border-color: #0f172a;
+}
+
+.filter-cat-btn.is-active {
+    background-color: #000000;
+    color: #ffffff;
+    border-color: #000000;
+}
+
+/* Background Image & Overlay */
+.hero-bg-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    overflow: hidden;
+    background-color: hsl(201, 100%, 13%);
+}
+
+.hero-bg-container img {
+    transform: scale(1.08);
+}
+
+.video-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.35);
+    backdrop-filter: saturate(1.2);
+    opacity: 1;
+}
+
+/* Fade-Rise Entrance */
+@keyframes fadeRise {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-rise {
+    opacity: 0;
+    animation: fadeRise 0.8s ease-out forwards;
+}
+
+.delay-200 {
+    animation-delay: 0.2s;
+}
+
+.delay-400 {
+    animation-delay: 0.4s;
+}
+
+/* Scroll-Triggered Editorial Text & Section Reveal */
+.reveal-on-scroll {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-on-scroll.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Rolls-Royce Style Scroll-Expanding Image Frame */
+.expand-frame {
+    width: 78vw;
+    height: 62vh;
+    border-radius: 2px;
+}
+
+/* Custom Magnetic Cursor Follower */
+.custom-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 16px;
+    height: 16px;
+    border-radius: 9999px;
+    background-color: rgba(255, 255, 255, 0.9);
+    mix-blend-mode: difference;
+    pointer-events: none;
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    transform: translate3d(-100px, -100px, 0);
+    transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                height 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                background-color 0.28s ease;
+}
+
+.custom-cursor.is-expanded {
+    width: 76px;
+    height: 76px;
+    mix-blend-mode: normal;
+    background-color: rgba(15, 23, 42, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.cursor-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #ffffff;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.custom-cursor.is-expanded .cursor-label {
+    opacity: 1;
+}
+
+/* Scrolled Navigation */
+nav.nav-scrolled {
+    background-color: rgba(15, 23, 42, 0.86);
+    backdrop-filter: blur(12px);
+    padding-top: 0;
+    padding-bottom: 0;
+}
